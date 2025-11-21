@@ -1,0 +1,11 @@
+const express = require("express");
+const app = express();
+
+// Redirect all URLs to your Framer site
+app.get("*", (req, res) => {
+  res.redirect(301, "https://tptecommunicating.framer.website/");
+});
+
+// Use the port Render provides
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Redirect running on port ${PORT}`));
